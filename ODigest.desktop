@@ -1,0 +1,14 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ODigest
+GenericName=Deep Text Intelligence
+Comment=Text forensics — entropy, patterns, stego, IOC scoring, readability
+Exec=x-terminal-emulator -e bash -c "/usr/bin/ODigest; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OCore;OForensics;
+Keywords=ODigest;owlsec;security;forensics;text;
+StartupNotify=true

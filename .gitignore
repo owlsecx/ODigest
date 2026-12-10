@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# ODigest runtime output
+odigest_results/
+
+# compiled binary
+ODigest
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
