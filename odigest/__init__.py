@@ -6,7 +6,7 @@
 # steganography and Base64 blob hunting, IOC risk scoring, text
 # similarity and a line-level diff engine. Standard library only.
 
-__version__ = "v2.0"
+__version__ = "v1.0"
 __author__  = "khaled.s.haddad"
 __website__ = "owlsec.org"
 __license__ = "GPL-3.0"

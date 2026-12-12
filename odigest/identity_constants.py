@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-VERSION    = "v2.0"
+VERSION    = "v1.0"
 
 
 TOOL_NAME  = "ODigest"
