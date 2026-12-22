@@ -8,7 +8,7 @@ version = "1.0"
 description = "Deep text intelligence — entropy, readability, pattern/IOC extraction, stego, YARA-like rules, diff & similarity"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["text", "forensics", "entropy", "ioc", "stego", "readability", "owlsec"]
 classifiers = [
