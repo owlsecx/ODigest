@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .interrupt import single_interrupt
 import argparse
 import json
 import re
@@ -37,17 +38,31 @@ def _parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def _text_of(path: str) -> str:
+    if not Path(path).is_file():
+        print(f"[ERROR] File not found: {path}", file=sys.stderr)
+        sys.exit(1)
+    return Path(path).read_text(encoding="utf-8", errors="ignore")
+
+
 def _setup_signal() -> None:
     def _handler(sig, frame):
         print(clr(f"\n\n  [!] Interrupted — {WEBSITE}  🦉\n", C.YELLOW))
         sys.exit(0)
-    signal.signal(signal.SIGINT, _handler)
     if hasattr(signal, "SIGTERM"):
         signal.signal(signal.SIGTERM, _handler)
 
 
 def main() -> None:
+    single_interrupt()
     _setup_signal()
+    try:
+        _program()
+    except (KeyboardInterrupt, EOFError):
+        print(clr(f"\n\n  [!] Interrupted — {WEBSITE}  🦉\n", C.YELLOW))
+
+
+def _program() -> None:
     args = _parse_args()
 
     if args.no_color:
@@ -67,17 +82,17 @@ def main() -> None:
         cli_patterns(args.patterns, args.json)
         return
     if getattr(args, "stego", None):
-        text = Path(args.stego).read_text(encoding="utf-8", errors="ignore")
+        text = _text_of(args.stego)
         r = detect_stego_text(text)
         print(json.dumps(r, indent=2) if args.json else r)
         return
     if getattr(args, "b64hunt", None):
-        text = Path(args.b64hunt).read_text(encoding="utf-8", errors="ignore")[:2_000_000]
+        text = _text_of(args.b64hunt)[:2_000_000]
         r = hunt_base64_blobs(text)
         print(json.dumps(r, indent=2) if args.json else r)
         return
     if getattr(args, "ioc_score", None):
-        text = Path(args.ioc_score).read_text(encoding="utf-8", errors="ignore")[:2_000_000]
+        text = _text_of(args.ioc_score)[:2_000_000]
         pats = {
             "ipv4":   re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", text)[:50],
             "email":  re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", text)[:50],

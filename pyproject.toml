@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "odigest"
-version = "1.0"
+version = "2.0.0"
 description = "Deep text intelligence — entropy, readability, pattern/IOC extraction, stego, YARA-like rules, diff & similarity"
 readme = "README.md"
 requires-python = ">=3.8"
